@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import TutorActions from '@/components/tutor-actions'
 
@@ -28,7 +29,8 @@ export default async function TutorsPage({
 }: {
   searchParams: Promise<{ status?: string }>
 }) {
-  const { status = 'pending' } = await searchParams
+  const { status } = await searchParams
+  if (!status) redirect('/dashboard/tutors?status=pending')
   const tutors = await getTutors(status)
 
   const tabs = [

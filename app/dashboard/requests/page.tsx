@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 
 type RequestRow = {
@@ -18,7 +19,8 @@ export default async function RequestsPage({
 }: {
   searchParams: Promise<{ status?: string }>
 }) {
-  const { status = 'all' } = await searchParams
+  const { status } = await searchParams
+  if (!status) redirect('/dashboard/requests?status=all')
   const supabase = await createClient()
 
   let query = supabase
